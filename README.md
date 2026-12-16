@@ -13,6 +13,14 @@ El análisis está en [`Ejercicio_de_clasificación_detección_de_spam.ipynb`](E
 5. Compara otros clasificadores, entre ellos regresión logística, árboles de decisión, Random Forest, SVC y Naive Bayes.
 6. Evalúa los resultados con precisión, exhaustividad, F1 y matrices de confusión.
 
+## Versión 2: `spam_v2.py`
+
+Script que corrige los fallos de evaluación del cuaderno: elimina los 415 mensajes duplicados (que se repartían entre train y test), estratifica el split, usa un `Pipeline` TF-IDF + `LinearSVC` dentro de `GridSearchCV` optimizando F1 de spam y lo compara con un baseline trivial. F1 de spam en test: 0.97 (frente a 0.94 en el cuaderno).
+
+```bash
+.venv/bin/python spam_v2.py
+```
+
 ## Datos
 
 El cuaderno espera encontrar el conjunto de datos en `data/spam.csv`, con las columnas `Category` y `Message`. Las categorías originales son `spam` y `ham`; el cuaderno las transforma para entrenar los modelos. Mantén la estructura y los nombres de las columnas, o actualiza el código de carga si cambian.

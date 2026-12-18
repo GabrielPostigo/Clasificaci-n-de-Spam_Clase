@@ -13,13 +13,24 @@ El análisis está en [`Ejercicio_de_clasificación_detección_de_spam.ipynb`](E
 5. Compara otros clasificadores, entre ellos regresión logística, árboles de decisión, Random Forest, SVC y Naive Bayes.
 6. Evalúa los resultados con precisión, exhaustividad, F1 y matrices de confusión.
 
-## Versión 2: `spam_v2.py`
+## Versión 2: `detect_spam_v2.ipynb`
 
-Script que corrige los fallos de evaluación del cuaderno: elimina los 415 mensajes duplicados (que se repartían entre train y test), estratifica el split, usa un `Pipeline` TF-IDF + `LinearSVC` dentro de `GridSearchCV` optimizando F1 de spam y lo compara con un baseline trivial. F1 de spam en test: 0.97 (frente a 0.94 en el cuaderno).
+Cuaderno que corrige los fallos de evaluación del primero, con una explicación breve antes de cada paso:
 
-```bash
-.venv/bin/python spam_v2.py
-```
+1. Elimina los 415 mensajes duplicados, que podían caer a la vez en train y en test.
+2. Divide los datos 70/30 de forma estratificada y comprueba con un `assert` que no hay mensajes compartidos entre train y test.
+3. Ajusta TF-IDF solo con los datos de entrenamiento.
+4. Entrena y evalúa tres modelos con la misma función, que muestra la matriz de confusión y el `classification_report` de cada uno.
+
+Resultados sobre test (192 mensajes de spam):
+
+| Modelo | F1 spam | Spam no detectado | Mensajes buenos marcados como spam |
+|---|---|---|---|
+| Baseline (`DummyClassifier`, "todo es no spam") | 0.00 | 192 | 0 |
+| `LogisticRegression(class_weight="balanced")` | **0.93** | 7 | 21 |
+| `DecisionTreeClassifier` | 0.82 | 36 | 33 |
+
+El cuaderno anterior obtenía un F1 de 0.94, pero lo medía con mensajes duplicados repartidos entre train y test, así que esa cifra no es comparable.
 
 ## Datos
 
